@@ -33,4 +33,26 @@
         app:singleLineTitle="false"
         app:iconSpaceReserved="false" />
 
+
+    <PreferenceCategory
+        android:title="@string/fallback_title"
+        app:iconSpaceReserved="false">
+
+        <SwitchPreferenceCompat
+            android:defaultValue="true"
+            android:key="@string/fallback_enabled_key"
+            android:summary="@string/fallback_enabled_summary"
+            android:title="@string/fallback_enabled_title"
+            app:singleLineTitle="false"
+            app:iconSpaceReserved="false" />
+
+        <EditTextPreference
+            android:defaultValue=""
+            android:dependency="@string/fallback_enabled_key"
+            android:key="@string/fallback_servers_key"
+            android:summary="@string/fallback_servers_summary"
+            android:title="@string/fallback_servers_title"
+            app:singleLineTitle="false"
+            app:iconSpaceReserved="false" />
+    </PreferenceCategory>
 </PreferenceScreen>

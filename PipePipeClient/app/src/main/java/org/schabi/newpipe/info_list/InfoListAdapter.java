@@ -41,6 +41,7 @@ import org.schabi.newpipe.util.ThemeHelper;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Predicate;
 import java.util.function.Supplier;
 
 import static org.schabi.newpipe.util.ThemeHelper.isGrid;
@@ -95,6 +96,8 @@ public class InfoListAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolde
     private final List<InfoItem> filteredItemList = new ArrayList<>();
     private final List<InfoItem> sortedItemList = new ArrayList<>();
     private String filterText = "";
+    @Nullable
+    private Predicate<InfoItem> itemFilter = null;
     @Nullable
     private java.util.Comparator<InfoItem> sortComparator = null;
     private boolean reverseOrigin = false;
@@ -191,7 +194,7 @@ public class InfoListAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolde
                     + infoItemList.size() + ", data.size() = " + data.size());
         }
 
-        if (!filterText.isEmpty() || isSorted()) {
+        if (usesFilteredList()) {
             infoItemList.addAll(data);
             applyFilter();
             notifyDataSetChanged();
@@ -243,6 +246,22 @@ public class InfoListAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolde
         notifyDataSetChanged();
     }
 
+    /** Hides the items the predicate rejects (used by the upload date filter); null shows all. */
+    public void setItemFilter(@Nullable final Predicate<InfoItem> filter) {
+        itemFilter = filter;
+        applyFilter();
+        notifyDataSetChanged();
+    }
+
+    /** How many items are shown right now, after all local filters. */
+    public int visibleItemCount() {
+        return shownList().size();
+    }
+
+    private boolean usesFilteredList() {
+        return !filterText.isEmpty() || isSorted() || itemFilter != null;
+    }
+
     private boolean isSorted() {
         return sortComparator != null || reverseOrigin;
     }
@@ -258,7 +277,7 @@ public class InfoListAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolde
                 java.util.Collections.sort(sortedItemList, sortComparator);
             }
         }
-        if (filterText.isEmpty()) {
+        if (filterText.isEmpty() && itemFilter == null) {
             if (!sortedItemList.isEmpty()) {
                 filteredItemList.addAll(sortedItemList);
             }
@@ -266,6 +285,13 @@ public class InfoListAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolde
         }
         final String needle = filterText.toLowerCase();
         for (final InfoItem item : isSorted() ? sortedItemList : infoItemList) {
+            if (itemFilter != null && !itemFilter.test(item)) {
+                continue;
+            }
+            if (needle.isEmpty()) {
+                filteredItemList.add(item);
+                continue;
+            }
             final String name = item.getName();
             if (name != null && name.toLowerCase().contains(needle)) {
                 filteredItemList.add(item);
@@ -279,7 +305,7 @@ public class InfoListAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolde
     }
 
     private List<InfoItem> shownList() {
-        return filterText.isEmpty() && !isSorted() ? infoItemList : filteredItemList;
+        return usesFilteredList() ? filteredItemList : infoItemList;
     }
 
     public void clearStreamItemList() {

@@ -1320,4 +1320,22 @@ Only add repositories you trust.</string>
     <string name="reactions_open_failed">Could not open this video</string>
     <string name="reactions_remove_question">Remove this video from the list?</string>
     <string name="reactions_remove">Remove</string>
+    <string name="age_filter_title">Upload date</string>
+    <string name="age_any_time">Any time</string>
+    <string name="age_custom">Custom…</string>
+    <string name="age_newer_than">Newer than</string>
+    <string name="age_older_than">Older than</string>
+    <string name="age_unit_days">Days</string>
+    <string name="age_unit_weeks">Weeks</string>
+    <string name="age_unit_months">Months</string>
+    <string name="age_unit_years">Years</string>
+    <string name="age_filter_active_newer">Uploaded in the last %1$s</string>
+    <string name="age_filter_active_older">Uploaded more than %1$s ago</string>
+    <string name="age_filter_cleared">Showing every upload date</string>
+    <string name="fallback_used">YouTube refused the direct request, playing through %1$s</string>
+    <string name="fallback_title">Backup servers</string>
+    <string name="fallback_enabled_title">Use backup servers when a video won\'t open</string>
+    <string name="fallback_enabled_summary">If YouTube blocks a video (bot check, age gate, VPN address), ask a public Piped or Invidious server for it. The video id is sent to that server.</string>
+    <string name="fallback_servers_title">Your own servers</string>
+    <string name="fallback_servers_summary">One https address per line, tried before the built-in list</string>
 </resources>

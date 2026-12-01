@@ -129,9 +129,16 @@ public final class ExtractorHelper {
     }
 
     public static StreamInfo getNewStreamInfo(final int serviceId, final String url) throws ExtractionException, IOException {
-//        if (true) {
+        try {
             return StreamInfo.getInfo(NewPipe.getService(serviceId), url);
-//        }
+        } catch (final ExtractionException | IOException e) {
+            // YouTube refused (bot check, age gate, blocked address): ask Piped/Invidious
+            final StreamInfo viaFrontend = FrontendFallback.tryStreamInfo(serviceId, url, e);
+            if (viaFrontend != null) {
+                return viaFrontend;
+            }
+            throw e;
+        }
 //        StreamInfo result = null;
 //        if (!ServiceList.YouTube.isYtdlpEnabled()) {
 //            result = StreamInfo.getInfo(NewPipe.getService(serviceId), url);

@@ -26,6 +26,7 @@ import android.view.animation.DecelerateInterpolator;
 import android.view.inputmethod.EditorInfo;
 import android.widget.EditText;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -93,6 +94,12 @@ import io.reactivex.rxjava3.subjects.PublishSubject;
 
 public class SearchFragment extends BaseListFragment<SearchInfo, ListExtractor.InfoItemsPage<?>>
         implements BackPressable, SearchFilterLogic.Callback, SearchFilterDialog.Callback {
+    private static final int MAX_AGE_AUTO_LOADS = 25;
+    private static final int MIN_VISIBLE_AFTER_AGE_FILTER = 10;
+    @Nullable
+    private UploadAgeFilter uploadAgeFilter = null;
+    private int ageAutoLoads = 0;
+
     private static final String YOUTUBE_MUSIC_FILTER_PREFIX = "music_";
     private static final String SEARCH_FILTER_LAST_SERVICE_KEY = "search_filter_last_service";
     private static final String SEARCH_FILTER_LAST_UI_SERVICE_KEY_PREFIX =
@@ -588,10 +595,43 @@ public class SearchFragment extends BaseListFragment<SearchInfo, ListExtractor.I
                 && service != null) {
             searchFilterUi.createSearchUI(menu);
         }
+        if (!channelSearchMode) {
+            menu.add(Menu.NONE, R.id.action_upload_age, Menu.NONE, R.string.age_filter_title)
+                    .setIcon(R.drawable.ic_history)
+                    .setShowAsAction(MenuItem.SHOW_AS_ACTION_IF_ROOM);
+        }
+    }
+
+    private void askUploadAge() {
+        UploadAgeFilter.Companion.ask(requireContext(), uploadAgeFilter, picked -> {
+            uploadAgeFilter = picked;
+            ageAutoLoads = 0;
+            infoListAdapter.setItemFilter(picked == null ? null : picked::matches);
+            Toast.makeText(requireContext(), picked == null
+                    ? getString(R.string.age_filter_cleared)
+                    : picked.describe(requireContext()), Toast.LENGTH_SHORT).show();
+            loadMoreWhileAgeFilterEmpty();
+            return kotlin.Unit.INSTANCE;
+        });
+    }
+
+    /** The filter hides results, so keep loading pages until the screen has something to show. */
+    private void loadMoreWhileAgeFilterEmpty() {
+        if (uploadAgeFilter == null || !hasMoreItems() || isLoading.get()
+                || ageAutoLoads >= MAX_AGE_AUTO_LOADS
+                || infoListAdapter.visibleItemCount() >= MIN_VISIBLE_AFTER_AGE_FILTER) {
+            return;
+        }
+        ageAutoLoads++;
+        loadMoreItems();
     }
 
     @Override
     public boolean onOptionsItemSelected(@NonNull final MenuItem item) {
+        if (item.getItemId() == R.id.action_upload_age) {
+            askUploadAge();
+            return true;
+        }
         if (item.getItemId() == R.id.action_multi_select) {
             return super.onOptionsItemSelected(item);
         }
@@ -1513,6 +1553,8 @@ public class SearchFragment extends BaseListFragment<SearchInfo, ListExtractor.I
 
         super.handleResult(result);
         updateFilterStatus(result.getFilteredCount(), result.getRelatedItems().isEmpty(), true);
+        ageAutoLoads = 0;
+        loadMoreWhileAgeFilterEmpty();
     }
 
     private void handleSearchSuggestion() {
@@ -1559,6 +1601,7 @@ public class SearchFragment extends BaseListFragment<SearchInfo, ListExtractor.I
         }
         super.handleNextItems(result);
         updateFilterStatus(result.getFilteredCount(), result.getItems().isEmpty(), false);
+        loadMoreWhileAgeFilterEmpty();
     }
 
     @Override
