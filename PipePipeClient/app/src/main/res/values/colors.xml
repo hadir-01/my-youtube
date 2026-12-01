@@ -4,14 +4,14 @@
     <color name="contrastColor">@color/black</color>
     <color name="defaultIconTint">?android:attr/textColorPrimary</color>
 
-    <color name="ic_launcher_background">#CD201F</color>
+    <color name="ic_launcher_background">#0B1220</color>
     <color name="placeholder_background">#999999</color>
     <color name="placeholder_foreground">#6C6C6C</color>
 
     <!-- Light Theme -->
     <color name="light_background_color">#FFFBFE</color>
     <color name="light_dialog_background_color">#FFFBFE</color>
-    <color name="light_settings_accent_color">#e53935</color>
+    <color name="light_settings_accent_color">#1E6FD9</color>
     <color name="light_separator_color">#32000000</color>
     <color name="light_ripple_color">#48868686</color>
     <color name="light_selected_color">#2a868686</color>
@@ -22,29 +22,29 @@
     <color name="light_border_color">#33000000</color>
 
     <!-- Dark Theme -->
-    <color name="dark_background_color">#222222</color>
-    <color name="dark_dialog_background_color">#424242</color>
-    <color name="dark_settings_accent_color">#ff5252</color>
-    <color name="dark_separator_color">#0affffff</color>
-    <color name="dark_ripple_color">#48ffffff</color>
-    <color name="dark_selected_color">#2affffff</color>
-    <color name="dark_contrast_background_color">#1f717171</color>
+    <color name="dark_background_color">#0B1220</color>
+    <color name="dark_dialog_background_color">#16213A</color>
+    <color name="dark_settings_accent_color">#6CB6FF</color>
+    <color name="dark_separator_color">#1a9CC8FF</color>
+    <color name="dark_ripple_color">#486CB6FF</color>
+    <color name="dark_selected_color">#2a6CB6FF</color>
+    <color name="dark_contrast_background_color">#1f5B7DB1</color>
     <color name="dark_shadow_start_color">#82000000</color>
     <color name="dark_queue_background_color">#af000000</color>
-    <color name="dark_card_item_background_color">#313131</color>
-    <color name="dark_card_item_contrast_color">#474747</color>
-    <color name="dark_border_color">#33FFFFFF</color>
-    <color name="dark_bottom_sheet_color">#424242</color>
+    <color name="dark_card_item_background_color">#121C31</color>
+    <color name="dark_card_item_contrast_color">#1E2B47</color>
+    <color name="dark_border_color">#336CB6FF</color>
+    <color name="dark_bottom_sheet_color">#16213A</color>
 
     <!-- Black Theme -->
-    <color name="black_background_color">#000000</color>
+    <color name="black_background_color">#050912</color>
     <color name="black_settings_accent_color">@color/dark_settings_accent_color</color>
-    <color name="black_separator_color">#1effffff</color>
-    <color name="black_contrast_background_color">#23454545</color>
-    <color name="black_card_item_background_color">#0F0F0F</color>
-    <color name="black_card_item_contrast_color">#202020</color>
-    <color name="black_border_color">#25FFFFFF</color>
-    <color name="black_bottom_sheet_color">#121212</color>
+    <color name="black_separator_color">#1e9CC8FF</color>
+    <color name="black_contrast_background_color">#23304F</color>
+    <color name="black_card_item_background_color">#0A1222</color>
+    <color name="black_card_item_contrast_color">#141E36</color>
+    <color name="black_border_color">#256CB6FF</color>
+    <color name="black_bottom_sheet_color">#0A1222</color>
 
     <!-- Miscellaneous -->
     <color name="queue_background_color">@color/dark_queue_background_color</color>
@@ -60,7 +60,7 @@
     <color name="subscribed_background_color">#d6d6d6</color>
     <color name="subscribed_text_color">#717171</color>
 
-    <color name="show_replies_button_text_color">#0276aa</color>
+    <color name="show_replies_button_text_color">#6CB6FF</color>
 
     <color name="transparent_background_color">#00000000</color>
     <color name="selected_background_color">#96717171</color>
