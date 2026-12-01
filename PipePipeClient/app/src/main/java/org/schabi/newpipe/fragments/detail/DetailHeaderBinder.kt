@@ -25,6 +25,8 @@ import org.schabi.newpipe.ktx.animateRotation
 import org.schabi.newpipe.local.history.HistoryRecordManager
 import org.schabi.newpipe.player.Player
 import org.schabi.newpipe.player.playqueue.PlayQueue
+import org.schabi.newpipe.reactions.CommentsSheet
+import org.schabi.newpipe.reactions.ReactionStore
 import org.schabi.newpipe.util.ExtractorHelper
 import org.schabi.newpipe.util.Localization
 import org.schabi.newpipe.util.PicassoHelper
@@ -90,6 +92,7 @@ class DetailHeaderBinder(
         bindUploader(info)
         bindCounts(info)
         bindDuration(info)
+        bindActionPills(info)
 
         content.detailTitleRootLayout.isClickable = true
         content.detailToggleSecondaryControlsView.rotation = 0f
@@ -280,6 +283,30 @@ class DetailHeaderBinder(
             countView.visibility = View.GONE
             imageView.visibility = View.GONE
         }
+    }
+
+    /** Like and dislike are kept on this device only; comments open in a pull-up panel. */
+    private fun bindActionPills(info: StreamInfo) {
+        val store = ReactionStore.get(context)
+        val like = content.detailLikeButton
+        val dislike = content.detailDislikeButton
+        val comments = content.detailCommentsButton
+        val url = info.url
+        fun render(state: Int) {
+            if (shownUrl != url) {
+                return
+            }
+            like.isSelected = state == ReactionStore.LIKE
+            dislike.isSelected = state == ReactionStore.DISLIKE
+        }
+        like.isSelected = false
+        dislike.isSelected = false
+        store.stateOf(url) { render(it) }
+        like.setOnClickListener { store.toggle(info, ReactionStore.LIKE) { render(it) } }
+        dislike.setOnClickListener { store.toggle(info, ReactionStore.DISLIKE) { render(it) } }
+
+        comments.visibility = if (info.isSupportComments) View.VISIBLE else View.GONE
+        comments.setOnClickListener { CommentsSheet.show(fragment.childFragmentManager, info) }
     }
 
     private fun bindDuration(info: StreamInfo) {

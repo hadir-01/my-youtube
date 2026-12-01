@@ -31,7 +31,6 @@ import org.schabi.newpipe.fragments.BackPressable
 import org.schabi.newpipe.fragments.EmptyFragment
 import org.schabi.newpipe.fragments.detail.ChatFragment
 import org.schabi.newpipe.fragments.detail.DescriptionFragment
-import org.schabi.newpipe.fragments.list.comments.CommentsFragmentContainer
 import org.schabi.newpipe.fragments.list.sponsorblock.SponsorBlockFragment
 import org.schabi.newpipe.fragments.list.sponsorblock.SponsorBlockFragmentListener
 import org.schabi.newpipe.fragments.list.videos.RelatedItemsFragment
@@ -491,13 +490,8 @@ class DetailTabsController(
             }
         }
 
-        if (DetailTab.COMMENTS.prefValue in enabled
-            && MediaCapability.COMMENTS in capabilities
-            && (info == null || info.isSupportComments)) {
-            add(DetailTab.COMMENTS) {
-                CommentsFragmentContainer.getInstance(it.serviceId, it.originalUrl, it.name)
-            }
-        }
+        // Comments are not a tab any more: the comments button of the header opens them in a
+        // pull-up panel, see CommentsSheet.
         if (DetailTab.RELATED.prefValue in enabled && relatedPanel == null
             && (info == null || info.isSupportRelatedItems)) {
             add(DetailTab.RELATED) { RelatedItemsFragment.getInstance(it) }

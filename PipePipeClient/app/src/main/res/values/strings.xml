@@ -1309,4 +1309,15 @@ Only add repositories you trust.</string>
 <string name="anti_bot_captcha_hint">%1$s wants to verify you are not a bot.</string>
 <string name="anti_bot_captcha_action">Verify</string>
 <string name="anti_bot_unknown_service">This service</string>
+    <string name="reactions_like">Like</string>
+    <string name="reactions_dislike">Dislike</string>
+    <string name="reactions_comments">Comments</string>
+    <string name="reactions_title">Likes and dislikes</string>
+    <string name="reactions_liked">Liked</string>
+    <string name="reactions_disliked">Disliked</string>
+    <string name="reactions_empty_liked">Videos you like show up here. They only stay on this device.</string>
+    <string name="reactions_empty_disliked">Videos you dislike show up here. They only stay on this device.</string>
+    <string name="reactions_open_failed">Could not open this video</string>
+    <string name="reactions_remove_question">Remove this video from the list?</string>
+    <string name="reactions_remove">Remove</string>
 </resources>

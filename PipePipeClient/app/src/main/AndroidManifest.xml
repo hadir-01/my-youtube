@@ -118,6 +118,10 @@
             android:launchMode="singleTask" />
 
         <activity
+            android:name=".reactions.ReactionsActivity"
+            android:label="@string/reactions_title" />
+
+        <activity
             android:name=".settings.SettingsActivity"
             android:label="@string/settings" />
 

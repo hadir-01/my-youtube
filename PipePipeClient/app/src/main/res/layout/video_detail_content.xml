@@ -268,6 +268,40 @@
             </RelativeLayout>
         </RelativeLayout>
 
+        <!-- ACTION PILLS: like, dislike (kept on this device) and comments -->
+        <HorizontalScrollView
+            android:id="@+id/detail_action_pills"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:paddingHorizontal="12dp"
+                android:paddingVertical="6dp">
+
+                <TextView
+                    android:id="@+id/detail_like_button"
+                    style="@style/DetailPill"
+                    android:drawableStart="@drawable/ic_thumb_up"
+                    android:text="@string/reactions_like" />
+
+                <TextView
+                    android:id="@+id/detail_dislike_button"
+                    style="@style/DetailPill"
+                    android:drawableStart="@drawable/ic_thumb_down"
+                    android:text="@string/reactions_dislike" />
+
+                <TextView
+                    android:id="@+id/detail_comments_button"
+                    style="@style/DetailPill"
+                    android:drawableStart="@drawable/ic_comment"
+                    android:text="@string/reactions_comments" />
+            </LinearLayout>
+        </HorizontalScrollView>
+
         <!-- CONTROLS -->
         <LinearLayout
             android:id="@+id/detail_control_panel"
