@@ -27,16 +27,39 @@ jobs:
           distribution: temurin
           cache: gradle
 
+      # With the KEYSTORE_B64 and KEYSTORE_PASSWORD repository secrets set, the app is built as a
+      # signed, optimised release that can be updated in place. Without them it falls back to a
+      # debug build, whose signature changes with every build (uninstall before updating).
+      - name: Prepare signing key
+        id: sign
+        env:
+          KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
+        run: |
+          if [ -n "$KEYSTORE_B64" ]; then
+            echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/release.keystore"
+            echo "signed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "signed=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Build APKs
         working-directory: PipePipeClient
-        run: ./gradlew assembleDebug --stacktrace -DskipFormatKtlint
+        env:
+          KEY_PATH: ${{ runner.temp }}/release.keystore
+          KEY_STORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: bluepipe
+          KEY_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+        run: |
+          if [ "${{ steps.sign.outputs.signed }}" = "true" ]; then
+            ./gradlew assembleRelease --stacktrace
+          else
+            ./gradlew assembleDebug --stacktrace
+          fi
 
       - name: Collect APKs
         run: |
           mkdir -p out
-          for f in PipePipeClient/app/build/outputs/apk/debug/*.apk; do
-            cp "$f" "out/$(basename "$f")"
-          done
+          find PipePipeClient/app/build/outputs/apk -name '*.apk' -exec cp {} out/ \;
           ls -la out
 
       - uses: actions/upload-artifact@v4
@@ -51,5 +74,5 @@ jobs:
           TAG: ${{ inputs.release_tag || github.ref_name }}
         run: |
           gh release create "$TAG" out/*.apk --target "$GITHUB_SHA" --title "$TAG" \
-            --notes "Blue dark theme on top of PipePipe. Debug-signed APKs, one per CPU type (arm64-v8a fits most phones). Source is in the repo."
+            --notes "APKs, one per CPU type (arm64-v8a fits most phones). Source code is in the repo."
 
